@@ -1,43 +1,40 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.Piece to edit this template
  */
 package chessgame;
 
-import java.util.LinkedList;
-
 /**
  *
- * @author evanmrk
+ * @author USER
  */
-class Piece {
-        int xp;
-    int yp;
-    boolean isWhite;
-    LinkedList<Piece> ps;
-    public void move(int xp, int yp, boolean isWhite, LinkedList<Piece> ps){
-        this.xp = xp;
-        this.yp= yp;
-        this.isWhite = isWhite;
-        this.ps = ps;
-        ps.add(this);
+public abstract class Piece {
+    protected String color;
+    protected int row;
+    protected int col;
+
+    public Piece(String color, int row, int col) {
+        this.color = color;
+        this.row = row;
+        this.col = col;
     }
-    
-    public void move(int xp, int yp){
-        ps.stream().filter((p) -> (p.xp==xp&&p.yp==yp)).forEachOrdered((p) -> {
-            p.kill();
-        });
-        
-        this.xp=xp;
-        this.yp=yp;
-//        for(Piece p: ps){
-//            if(p.xp==xp&&p.yp==yp){
-//                p.kill();
-//            }
-//        }
-        
+
+    public String getColor() {
+        return color;
     }
-    public void kill(){
-        ps.remove(this);
+
+    public int getRow() {
+        return row;
     }
+
+    public int getCol() {
+        return col;
+    }
+
+    public void setPosition(int row, int col) {
+        this.row = row;
+        this.col = col;
+    }
+
+    public abstract boolean isValidMove(int targetRow, int targetCol, Piece[][] board);
 }
